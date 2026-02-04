@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Query Assistant</title>
+    
+    <!-- Office.js library -->
+    <script src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js"></script>
+    
+    <!-- Fluent UI for consistent Microsoft design -->
+    <link rel="stylesheet" href="https://static2.sharepointonline.com/files/fabric/office-ui-fabric-core/11.0.0/css/fabric.min.css">
+    
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="taskpane.css">
+</head>
+<body class="ms-Fabric">
+    <div class="taskpane-container">
+        <!-- Header -->
+        <header class="taskpane-header">
+            <div class="header-icon">
+                <i class="ms-Icon ms-Icon--ChatBot" aria-hidden="true"></i>
+            </div>
+            <div class="header-text">
+                <h1>Excel Query Assistant</h1>
+                <p>Ask questions about your data in plain English</p>
+            </div>
+        </header>
+
+        <!-- Status Banner -->
+        <div id="status-banner" class="status-banner hidden">
+            <span id="status-text"></span>
+            <button id="status-close" class="status-close">&times;</button>
+        </div>
+
+        <!-- File Section -->
+        <section class="section file-section">
+            <h2><i class="ms-Icon ms-Icon--ExcelDocument"></i> Data Source</h2>
+            <div id="file-status" class="file-status">
+                <span class="status-indicator not-loaded"></span>
+                <span id="file-name">No file loaded</span>
+            </div>
+            <div class="file-actions">
+                <button id="btn-use-current" class="btn btn-secondary">
+                    <i class="ms-Icon ms-Icon--Sync"></i> Use Current Sheet
+                </button>
+                <label class="btn btn-secondary">
+                    <i class="ms-Icon ms-Icon--Upload"></i> Upload File
+                    <input type="file" id="file-input" accept=".xlsx,.xls" hidden>
+                </label>
+            </div>
+            <div id="column-info" class="column-info hidden">
+                <span class="column-count"></span> columns, <span class="row-count"></span> rows
+            </div>
+        </section>
+
+        <!-- Query Section -->
+        <section class="section query-section">
+            <h2><i class="ms-Icon ms-Icon--Message"></i> Ask a Question</h2>
+            <div class="query-input-container">
+                <textarea 
+                    id="query-input" 
+                    placeholder="e.g., What opportunities were won in 2025?"
+                    rows="3"
+                ></textarea>
+                <button id="btn-submit" class="btn btn-primary" disabled>
+                    <i class="ms-Icon ms-Icon--Send"></i> Ask
+                </button>
+            </div>
+            <div class="example-queries">
+                <span class="example-label">Try:</span>
+                <button class="example-btn" data-query="What opportunities were won in 2025?">Won in 2025</button>
+                <button class="example-btn" data-query="Show quantity by product">Qty by Product</button>
+                <button class="example-btn" data-query="What is the total revenue by region?">Revenue by Region</button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="section results-section">
+            <div class="results-header">
+                <h2><i class="ms-Icon ms-Icon--Table"></i> Results</h2>
+                <div id="results-actions" class="results-actions hidden">
+                    <button id="btn-insert" class="btn btn-small">
+                        <i class="ms-Icon ms-Icon--InsertRowsBelow"></i> Insert to Sheet
+                    </button>
+                    <button id="btn-copy" class="btn btn-small">
+                        <i class="ms-Icon ms-Icon--Copy"></i> Copy
+                    </button>
+                </div>
+            </div>
+            
+            <div id="results-loading" class="results-loading hidden">
+                <div class="spinner"></div>
+                <span>Analyzing your data...</span>
+            </div>
+            
+            <div id="results-empty" class="results-empty">
+                <i class="ms-Icon ms-Icon--SearchData"></i>
+                <p>Ask a question to see results here</p>
+            </div>
+
+            <div id="results-error" class="results-error hidden">
+                <i class="ms-Icon ms-Icon--ErrorBadge"></i>
+                <p id="error-message"></p>
+            </div>
+
+            <div id="results-content" class="results-content hidden">
+                <div class="sql-query">
+                    <span class="sql-label">Generated Query:</span>
+                    <code id="sql-display"></code>
+                </div>
+                <div class="results-stats">
+                    <span id="result-count"></span> results found
+                </div>
+                <div id="results-table-container" class="results-table-container">
+                    <table id="results-table">
+                        <thead id="results-thead"></thead>
+                        <tbody id="results-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat History -->
+        <section class="section history-section">
+            <h2><i class="ms-Icon ms-Icon--History"></i> Recent Queries</h2>
+            <ul id="query-history" class="query-history">
+                <li class="history-empty">No queries yet</li>
+            </ul>
+        </section>
+
+        <!-- Footer -->
+        <footer class="taskpane-footer">
+            <div class="connection-status">
+                <span id="connection-indicator" class="connection-indicator disconnected"></span>
+                <span id="connection-text">Connecting...</span>
+            </div>
+            <div class="footer-links">
+                <a href="#" id="btn-settings"><i class="ms-Icon ms-Icon--Settings"></i></a>
+                <a href="#" id="btn-help"><i class="ms-Icon ms-Icon--Help"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="api-endpoint">API Endpoint</label>
+                    <input type="text" id="api-endpoint" value="http://localhost:8000">
+                </div>
+                <button id="btn-save-settings" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="taskpane.js"></script>
+</body>
+</html>

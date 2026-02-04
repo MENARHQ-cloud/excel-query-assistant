@@ -1,0 +1,25 @@
+{
+    "columns": {
+        "Opportunity_ID": "Unique identifier for each sales opportunity",
+        "Year": "The calendar year of the opportunity (e.g., 2024, 2025)",
+        "Quarter": "The quarter of the year (Q1, Q2, Q3, Q4)",
+        "Product": "Product code or identifier (e.g., S25, A52, Galaxy Tab, S24 Ultra)",
+        "Product_Category": "Category of the product (e.g., Smartphones, Tablets, Wearables)",
+        "State": "Current status of the opportunity (Won, Lost, Pending, In Progress)",
+        "Quantity": "Number of units in the opportunity",
+        "Revenue": "Total revenue value of the opportunity in USD",
+        "Region": "Geographic region (e.g., APAC, EMEA, Americas)",
+        "Country": "Country where the opportunity is located",
+        "Customer_Name": "Name of the customer or company",
+        "Customer_Type": "Type of customer (Enterprise, SMB, Government, Partner)",
+        "Sales_Rep": "Name of the sales representative",
+        "Sales_Team": "Sales team responsible for the opportunity",
+        "Close_Date": "Date when the opportunity was closed or expected to close",
+        "Created_Date": "Date when the opportunity was created",
+        "Deal_Size": "Size category of the deal (Small, Medium, Large, Enterprise)",
+        "Competitor": "Main competitor in the deal, if any",
+        "Win_Probability": "Probability of winning the opportunity (0-100%)",
+        "Notes": "Additional notes or comments about the opportunity"
+    },
+    "table_description": "B2B sales opportunity tracking data for analyzing pipeline, win rates, and revenue metrics across products, regions, and time periods."
+}
